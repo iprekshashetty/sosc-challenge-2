@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetReady — Setup guides for any OS</title>
+    <style>
+        /* ---------- Design tokens ---------- */
+        :root {
+            --bg: #f3f5f9;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --ink: #142033;
+            --muted: #647084;
+            --border: #dfe5ee;
+            --border-strong: #c8d2e0;
+            --accent: #3657d6;
+            --accent-dark: #2845b8;
+            --accent-soft: #eef2ff;
+            --teal: #0f9f8f;
+            --ring: rgba(54, 87, 214, 0.2);
+            --radius-lg: 22px;
+            --shadow: 0 1px 2px rgba(15, 23, 42, 0.04),
+                      0 18px 40px -24px rgba(15, 23, 42, 0.22);
+            --font-sans: "Inter", "Segoe UI", system-ui, -apple-system,
+                         BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+                         monospace;
+        }
+
+        /* ---------- Base styles ---------- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 8% 0%, rgba(54, 87, 214, 0.13), transparent 32rem),
+                radial-gradient(circle at 95% 18%, rgba(15, 159, 143, 0.1), transparent 28rem),
+                var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: #cfd9ff;
+        }
+
+        /* Keep [hidden] elements hidden even when they have a display style. */
+        [hidden] {
+            display: none !important;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 28px 24px 64px;
+        }
+
+        /* ---------- Header ---------- */
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 4px 2px 44px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 1.05rem;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--teal));
+            box-shadow: 0 6px 14px -6px rgba(54, 87, 214, 0.65);
+        }
+
+        .mode-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.65);
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .mode-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--teal);
+            box-shadow: 0 0 0 3px rgba(15, 159, 143, 0.14);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            margin-bottom: 34px;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 750;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 0 0 16px;
+            font-size: clamp(2.8rem, 6vw, 4.25rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.055em;
+        }
+
+        .title-accent {
+            color: var(--accent);
+            background: linear-gradient(120deg, var(--accent) 20%, var(--teal) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: clamp(1rem, 1.8vw, 1.125rem);
+            line-height: 1.6;
+        }
+
+        /* ---------- Cards ---------- */
+        .card {
+            padding: clamp(22px, 4vw, 34px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: var(--shadow);
+        }
+
+        .form-card {
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .section-kicker {
+            margin: 0 0 7px;
+            color: var(--accent);
+            font-size: 0.73rem;
+            font-weight: 750;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .card h2 {
+            margin: 0 0 6px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .card-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        /* ---------- Form fields ---------- */
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .label-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            margin-bottom: 8px;
+        }
+
+        label {
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 650;
+        }
+
+        .optional-tag {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .field-hint {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        /* README gets the full row; the other two files sit side by side. */
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .file-grid .field {
+            margin-bottom: 0;
+        }
+
+        .field-readme {
+            grid-column: 1 / -1;
+        }
+
+        .form-note {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 0.84rem;
+            line-height: 1.55;
+        }
+
+        .form-note strong {
+            color: var(--ink);
+            font-weight: 650;
+        }
+
+        .select-wrap {
+            position: relative;
+            width: min(100%, 280px);
+        }
+
+        .select-wrap svg {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            width: 18px;
+            height: 18px;
+            color: var(--muted);
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            color: var(--ink);
+            font: inherit;
+            border: 1.5px solid var(--border-strong);
+            border-radius: 13px;
+            background: var(--surface-soft);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease,
+                        background-color 0.18s ease;
+        }
+
+        select {
+            height: 50px;
+            padding: 0 44px 0 15px;
+            font-size: 0.95rem;
+            font-weight: 550;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        textarea {
+            display: block;
+            min-height: 200px;
+            padding: 14px 15px;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            line-height: 1.6;
+            resize: vertical;
+            tab-size: 2;
+        }
+
+        .field-readme textarea {
+            min-height: 220px;
+        }
+
+        textarea::placeholder {
+            color: #8e99aa;
+            opacity: 1;
+        }
+
+        select:hover,
+        textarea:hover {
+            border-color: #a9b7cc;
+        }
+
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--surface);
+            box-shadow: 0 0 0 4px var(--ring);
+        }
+
+        .generate-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 52px;
+            padding: 14px 24px;
+            border: 0;
+            border-radius: 13px;
+            color: #ffffff;
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            background: linear-gradient(135deg, #3657d6 0%, #2b4bc4 55%, #0f8f88 135%);
+            box-shadow: 0 12px 24px -12px rgba(54, 87, 214, 0.75),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .generate-button svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.18s ease;
+        }
+
+        .generate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 28px -12px rgba(54, 87, 214, 0.85),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .generate-button:hover svg {
+            transform: translateX(3px);
+        }
+
+        .generate-button:active {
+            transform: translateY(0);
+        }
+
+        .generate-button:focus-visible {
+            outline: 3px solid rgba(54, 87, 214, 0.45);
+            outline-offset: 3px;
+        }
+
+        .generate-button:disabled,
+        .generate-button:disabled:hover {
+            opacity: 0.9;
+            cursor: wait;
+            transform: none;
+            box-shadow: 0 12px 24px -12px rgba(54, 87, 214, 0.75),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .generate-button:disabled:hover .generate-icon {
+            transform: none;
+        }
+
+        /* Shared loading spinner, used in the button and the output panel. */
+        .spinner {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(54, 87, 214, 0.2);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        .generate-button .spinner {
+            width: 18px;
+            height: 18px;
+            border-color: rgba(255, 255, 255, 0.35);
+            border-top-color: #ffffff;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ---------- Output section ---------- */
+        .output-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px 16px;
+            margin-bottom: 22px;
+        }
+
+        .output-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 11px;
+            color: var(--ink);
+            background: var(--surface);
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 650;
+            line-height: 1.2;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease,
+                        background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .action-button svg {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+        }
+
+        .action-button:hover:not(:disabled) {
+            border-color: var(--accent);
+            color: var(--accent-dark);
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        .action-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .action-button:focus-visible {
+            outline: 3px solid rgba(54, 87, 214, 0.35);
+            outline-offset: 2px;
+        }
+
+        .action-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .action-button.copied {
+            border-color: #c9eee8;
+            color: #0d766e;
+            background: #e9f8f5;
+        }
+
+        /* Shown in the output area while waiting for Gemini. */
+        .loading-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            min-height: 230px;
+            padding: 38px 24px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface-soft);
+        }
+
+        .loading-state .spinner {
+            width: 30px;
+            height: 30px;
+            border-width: 3px;
+        }
+
+        .loading-title {
+            margin: 0 0 3px;
+            color: var(--ink);
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        .loading-copy {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 230px;
+            padding: 38px 24px;
+            border: 1px dashed var(--border-strong);
+            border-radius: 16px;
+            background: var(--surface-soft);
+            text-align: center;
+        }
+
+        .empty-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 6px;
+            border-radius: 14px;
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .empty-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .empty-title {
+            margin: 0;
+            color: var(--ink);
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        .empty-copy {
+            max-width: 420px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .error-state {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 20px;
+            border: 1px solid #f5d3c6;
+            border-radius: 16px;
+            background: #fff6f2;
+        }
+
+        .error-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            color: #b54708;
+            background: #ffe7db;
+        }
+
+        .error-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .error-title {
+            margin: 0 0 3px;
+            color: #8f3b12;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .error-copy {
+            margin: 0;
+            color: #7c4a31;
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .result-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 12px;
+            margin-bottom: 18px;
+        }
+
+        .meta-label,
+        .result-label {
+            color: var(--muted);
+            font-size: 0.73rem;
+            font-weight: 750;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .os-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border: 1px solid #d7e0ff;
+            border-radius: 999px;
+            color: var(--accent-dark);
+            background: var(--accent-soft);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .os-chip svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .result-label {
+            display: block;
+            margin: 0 0 8px;
+        }
+
+        .output-text {
+            max-height: 520px;
+            margin: 0;
+            padding: 18px 20px;
+            overflow: auto;
+            border: 1px solid #1d2c43;
+            border-radius: 14px;
+            color: #e6edf7;
+            background: #0f1b2d;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            tab-size: 2;
+        }
+
+        /* ---------- Small screens ---------- */
+        @media (max-width: 640px) {
+            .page {
+                padding: 20px 16px 44px;
+            }
+
+            .site-header {
+                padding-bottom: 30px;
+            }
+
+            .hero {
+                margin-bottom: 28px;
+            }
+
+            .card {
+                border-radius: 18px;
+            }
+
+            .select-wrap {
+                width: 100%;
+            }
+
+            textarea {
+                min-height: 190px;
+            }
+
+            .field-readme textarea {
+                min-height: 200px;
+            }
+
+            .empty-state,
+            .loading-state {
+                min-height: 200px;
+                padding: 30px 18px;
+            }
+
+            .error-state {
+                padding: 16px;
+            }
+
+            .output-actions {
+                width: 100%;
+            }
+
+            .action-button {
+                flex: 1 1 auto;
+            }
+
+            .output-text {
+                padding: 15px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="site-header">
+            <a class="brand" href="/" aria-label="SetReady home">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>SetReady</span>
+            </a>
+            <span class="mode-pill">
+                <span class="mode-dot" aria-hidden="true"></span>
+                Gemini 3.5 Flash-Lite
+            </span>
+        </header>
+
+        <main>
+            <section class="hero">
+                <p class="eyebrow">Setup guide generator</p>
+                <h1>Set<span class="title-accent">Ready</span></h1>
+                <p class="subtitle">
+                    Turn a repo's README.md, requirements.txt, or package.json into setup steps for any OS.
+                </p>
+            </section>
+
+            <!-- Input form: sends the selected OS and any pasted files to "/" -->
+            <section class="card form-card" aria-labelledby="form-title">
+                <div class="card-header">
+                    <div>
+                        <p class="section-kicker">Input</p>
+                        <h2 id="form-title">Tell us about your project</h2>
+                        <p class="card-description">
+                            Paste any files you have and choose the system you want to set up.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="setup-form" action="/" method="post">
+                    <div class="field">
+                        <div class="label-row">
+                            <label for="os">Operating system</label>
+                            <span class="field-hint">Commands are tailored to this system</span>
+                        </div>
+                        <div class="select-wrap">
+                            <select id="os" name="os" required>
+                                {% for option in os_choices %}
+                                    <option value="{{ option }}" {% if option == selected_os %}selected{% endif %}>{{ option }}</option>
+                                {% endfor %}
+                            </select>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Three optional project files: fill in any that you have -->
+                    <div class="file-grid">
+                        <div class="field field-readme">
+                            <div class="label-row">
+                                <label for="readme_text">README.md <span class="optional-tag">(optional)</span></label>
+                            </div>
+                            <textarea id="readme_text" name="readme_text" rows="8"
+                                      spellcheck="false"
+                                      placeholder="# My Project&#10;&#10;A short description of what the project does and how to run it.">{{ readme_text }}</textarea>
+                        </div>
+
+                        <div class="field">
+                            <div class="label-row">
+                                <label for="requirements_text">requirements.txt <span class="optional-tag">(optional)</span></label>
+                            </div>
+                            <textarea id="requirements_text" name="requirements_text" rows="7"
+                                      spellcheck="false"
+                                      placeholder="flask&#10;python-dotenv&#10;google-genai">{{ requirements_text }}</textarea>
+                        </div>
+
+                        <div class="field">
+                            <div class="label-row">
+                                <label for="package_text">package.json <span class="optional-tag">(optional)</span></label>
+                            </div>
+                            <textarea id="package_text" name="package_text" rows="7"
+                                      spellcheck="false"
+                                      placeholder='{&#10;  "name": "my-app",&#10;  "scripts": { "start": "node index.js" }&#10;}'>{{ package_text }}</textarea>
+                        </div>
+                    </div>
+
+                    <p class="form-note">
+                        <strong>At least one file is required.</strong>
+                        The more context you share, the more accurate your setup steps will be.
+                    </p>
+
+                    <button class="generate-button" id="generate-button" type="submit">
+                        <span class="spinner" id="generate-spinner" aria-hidden="true" hidden></span>
+                        <span class="generate-label">Generate</span>
+                        <svg class="generate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/>
+                            <path d="m13 6 6 6-6 6"/>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Output section: shows generated steps, or a friendly error/empty state -->
+            <section class="card output-card" aria-labelledby="output-title">
+                <div class="output-header">
+                    <div>
+                        <p class="section-kicker">Output</p>
+                        <h2 id="output-title">Your setup guide</h2>
+                    </div>
+                    <div class="output-actions">
+                        <button type="button" class="action-button" id="copy-commands"
+                                {% if not generated_commands %}disabled{% endif %}>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                            <span class="copy-label">Copy Commands</span>
+                        </button>
+                        <button type="button" class="action-button" id="download-script"
+                                {% if not generated_commands %}disabled{% endif %}>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"/>
+                                <path d="m7 10 5 5 5-5"/>
+                                <path d="M5 21h14"/>
+                            </svg>
+                            <span>Download Script</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading state: revealed by JavaScript as soon as Generate is clicked -->
+                <div class="loading-state" id="loading-state" role="status" aria-live="polite" hidden>
+                    <span class="spinner" aria-hidden="true"></span>
+                    <div>
+                        <p class="loading-title">Generating your setup guide...</p>
+                        <p class="loading-copy">
+                            Gemini is reading your files and writing OS-specific steps.
+                            This usually takes a few seconds.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="output-content">
+                {% if error_message %}
+                    <div class="error-state" role="alert">
+                        <div class="error-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                                <path d="M12 9v4"/>
+                                <path d="M12 17h.01"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="error-title">We couldn't generate your setup yet</p>
+                            <p class="error-copy">{{ error_message }}</p>
+                        </div>
+                    </div>
+                {% elif generated_commands %}
+                    <div class="result-meta">
+                        <span class="meta-label">Selected OS</span>
+                        <span class="os-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="12" rx="2"/>
+                                <path d="M8 20h8"/>
+                                <path d="M12 16v4"/>
+                            </svg>
+                            {{ selected_os }}
+                        </span>
+                    </div>
+
+                    <p class="result-label">Terminal setup steps</p>
+                    <pre class="output-text" id="generated-output" data-os="{{ selected_os }}">{{ generated_commands }}</pre>
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <path d="M14 2v6h6"/>
+                                <path d="M8 13h8"/>
+                                <path d="M8 17h5"/>
+                            </svg>
+                        </div>
+                        <p class="empty-title">No setup steps yet</p>
+                        <p class="empty-copy">
+                            Paste at least one file above, pick your OS, and select
+                            <strong>Generate</strong> to see your setup steps.
+                        </p>
+                    </div>
+                {% endif %}
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // ---------- Loading message while Gemini generates the steps ----------
+        const setupForm = document.getElementById("setup-form");
+        const generateButton = document.getElementById("generate-button");
+        const generateLabel = generateButton.querySelector(".generate-label");
+        const generateIcon = generateButton.querySelector(".generate-icon");
+        const generateSpinner = document.getElementById("generate-spinner");
+        const loadingState = document.getElementById("loading-state");
+        const outputContent = document.getElementById("output-content");
+
+        // The submit event only fires after the browser's own form checks pass,
+        // so this runs right as the request is sent to Flask/Gemini.
+        setupForm.addEventListener("submit", () => {
+            loadingState.hidden = false;
+            outputContent.hidden = true;
+
+            // Disable both output buttons until the new result arrives.
+            document.querySelectorAll("#copy-commands, #download-script").forEach((button) => {
+                button.disabled = true;
+            });
+
+            // Show a spinner and a clear label on the Generate button itself too.
+            generateButton.disabled = true;
+            generateButton.setAttribute("aria-busy", "true");
+            generateIcon.hidden = true;
+            generateSpinner.hidden = false;
+            generateLabel.textContent = "Generating...";
+            setupForm.setAttribute("aria-busy", "true");
+        });
+
+        // ---------- Copy Commands ----------
+        const copyButton = document.getElementById("copy-commands");
+        const copyLabel = copyButton.querySelector(".copy-label");
+        const generatedOutput = document.getElementById("generated-output");
+        const downloadButton = document.getElementById("download-script");
+
+        if (generatedOutput) {
+            let resetTimer;
+
+            copyButton.addEventListener("click", async () => {
+                try {
+                    await navigator.clipboard.writeText(generatedOutput.textContent);
+                    copyLabel.textContent = "Copied!";
+                    copyButton.classList.add("copied");
+                } catch (error) {
+                    copyLabel.textContent = "Copy failed";
+                }
+
+                // Reset the button after a short confirmation.
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(() => {
+                    copyLabel.textContent = "Copy Commands";
+                    copyButton.classList.remove("copied");
+                }, 1800);
+            });
+        }
+
+        // ---------- Download Script ----------
+        // Pull only the command lines out of the numbered guide. Normally they
+        // are indented under each step's explanation. If Gemini wrapped them in
+        // a markdown code block instead, use the block's lines as a fallback.
+        function extractCommands(outputText) {
+            const lines = outputText.replace(/\r\n?/g, "\n").split("\n");
+            const indentedLines = [];
+            const fencedLines = [];
+            let insideFence = false;
+
+            for (const line of lines) {
+                const trimmed = line.trim();
+
+                if (/^(```|~~~)/.test(trimmed)) {
+                    insideFence = !insideFence;
+                    continue;
+                }
+
+                if (insideFence) {
+                    if (trimmed) {
+                        fencedLines.push(line);
+                    }
+                } else if (/^\s{2,}\S/.test(line)) {
+                    indentedLines.push(line);
+                }
+            }
+
+            const commandLines = indentedLines.length > 0 ? indentedLines : fencedLines;
+            if (commandLines.length === 0) {
+                return [];
+            }
+
+            // Remove the shared leading indentation, but keep any deeper
+            // indentation because a multi-line command may need it.
+            const baseIndent = Math.min(
+                ...commandLines.map((line) => line.match(/^\s*/)[0].length)
+            );
+
+            return commandLines.map((line) => line.slice(baseIndent).trimEnd());
+        }
+
+        if (generatedOutput && downloadButton) {
+            downloadButton.addEventListener("click", () => {
+                const commands = extractCommands(generatedOutput.textContent);
+                if (commands.length === 0) {
+                    return;
+                }
+
+                const isWindows = generatedOutput.dataset.os === "Windows";
+                const lineEnding = isWindows ? "\r\n" : "\n";
+                const lines = isWindows
+                    ? ["@echo off", ...commands]
+                    : ["#!/usr/bin/env bash", "set -e", "", ...commands];
+
+                const blob = new Blob([lines.join(lineEnding) + lineEnding], {
+                    type: "text/plain;charset=utf-8",
+                });
+                const downloadUrl = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+
+                link.href = downloadUrl;
+                link.download = isWindows ? "setup.bat" : "setup.sh";
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(downloadUrl);
+            });
+        }
+    </script>
+</body>
+</html>
