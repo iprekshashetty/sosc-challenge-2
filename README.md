@@ -6,7 +6,13 @@ When beginners clone a project from GitHub, it's often hard to know what to inst
 
 ## What It Does
 
-SetReady is a beginner-friendly web app that turns messy project files (`README.md`, `package.json`, and `requirements.txt`) into clear, step-by-step setup instructions for your operating system—plus a one-click downloadable script to run them.
+SetReady is a beginner-friendly web app that turns messy project files (README.md, package.json, and requirements.txt) into clear, step-by-step setup instructions for your computer—plus a one-click script you can download and run.
+
+Reads your files for you: Uses Google Gemini AI to look at your project files and find what needs to be installed and how to run the app.
+
+Gives the right commands: Shows the exact commands that work on your system (Windows, Mac, or Linux).
+
+One-click download: Gives you a ready-to-run file (setup.bat for Windows or setup.sh for Mac/Linux) so you don't have to copy and paste every command yourself.
 
 ## Features
 
