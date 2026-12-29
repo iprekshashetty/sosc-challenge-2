@@ -3,6 +3,7 @@
 ## What I Used
 
 - **DeepSeek V4.1 Flash 1214** (full session in `ai-session.md`) — Used it to set up the basic Flask app, wire up the Gemini API, sort out the `.env` bug, add the UI polish, and run local tests.
+-**Link:- deepseek-ai/DeepSeek-V4.1-Flash-1214 on Hugging Face
 - **Google Gemini (Chat)** — Used it to clean up `README.md`, structure the setup steps, and catch an exposed API key sitting in `ai-session.md`.
 - **Google Gemini API (`gemini-3.5-flash-lite`)** — What SetReady calls under the hood to turn pasted project files into setup commands.
 
